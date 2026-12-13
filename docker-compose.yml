@@ -1,0 +1,33 @@
+# Local, production-like stack: app + nginx (as on the server).
+# Published on 127.0.0.1 only. Start with `make up`, open http://127.0.0.1:8080
+services:
+  s7-app:
+    build: .
+    container_name: s7-train-app
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
+    networks:
+      - s7-network
+
+  nginx:
+    image: nginx:1.29-alpine
+    container_name: s7-nginx
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./public:/usr/share/nginx/html:ro
+    depends_on:
+      - s7-app
+    restart: unless-stopped
+    networks:
+      - s7-network
+
+networks:
+  s7-network:
+    driver: bridge

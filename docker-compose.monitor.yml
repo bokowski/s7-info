@@ -1,0 +1,32 @@
+services:
+  # Lightweight board monitor -> ntfy.sh push notifications.
+  # Runs as its own container so it keeps working even if s7-app crashes.
+  # Start with:
+  #   docker-compose -f docker-compose.prod.yml -f docker-compose.monitor.yml up -d s7-monitor
+  s7-monitor:
+    image: curlimages/curl:8.17.0
+    container_name: s7-monitor
+    entrypoint: ["sh", "/monitor/check-trains.sh"]
+    env_file:
+      - .env.monitor
+    environment:
+      - TZ=Europe/Berlin
+      - TARGET_URL=http://nginx/api/trains
+    volumes:
+      - ./monitor:/monitor:ro
+      # The minimal curl image has no tzdata, so mount the host's zoneinfo to
+      # make TZ=Europe/Berlin work (needed for correct service-hours boundaries
+      # across DST). The host (Ubuntu) provides this path.
+      - /usr/share/zoneinfo:/usr/share/zoneinfo:ro
+    restart: unless-stopped
+    networks:
+      - s7-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "2m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 32M

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Über S7 Zug-Tracker</title>
+    <link rel="stylesheet" href="fonts/inter.css">
+    <link rel="stylesheet" href="app/styles.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f8f9fa;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .about-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-top: 0;
+            font-size: 2rem;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            color: #34495e;
+            margin-top: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.6;
+            margin: 1rem 0;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.75rem 1.5rem;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background 0.2s ease;
+        }
+
+        .back-link:hover {
+            background: #0056b3;
+        }
+
+        .feature-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .feature-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .disclaimer {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 4px;
+        }
+
+        .disclaimer p {
+            margin: 0.5rem 0;
+            color: #856404;
+        }
+
+        .disclaimer strong {
+            color: #664d03;
+        }
+
+        .impressum {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid #dee2e6;
+        }
+
+        .impressum h2 {
+            margin-top: 0;
+        }
+
+        .impressum address {
+            font-style: normal;
+            line-height: 1.8;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: #1a1a1a;
+            }
+
+            .about-container {
+                background: #2d2d2d;
+                color: #e1e8ed;
+            }
+
+            h1, h2 {
+                color: #e1e8ed;
+            }
+
+            p {
+                color: #c1c8cd;
+            }
+
+            .disclaimer {
+                background: #665d03;
+                border-left-color: #ffc107;
+            }
+
+            .disclaimer p {
+                color: #ffeaa7;
+            }
+
+            .disclaimer strong {
+                color: #fff3cd;
+            }
+
+            .impressum {
+                border-top-color: #4a5568;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-container {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="about-container">
+        <h1>Über S7-Info</h1>
+
+        <div class="disclaimer">
+            <p><strong>Hinweis:</strong> Diese Seite hat keinen Zusammenhang mit der Deutschen Bahn oder einem anderen Verkehrsunternehmen.</p>
+            <p>
+                Dies ist ein privates Projekt und stellt keine offizielle Informationsquelle dar.
+                Die Inhalte werden sorgfältig gepflegt, aber ohne Gewähr bereitgestellt.
+            </p>
+        </div>
+
+        <h2>Funktionen</h2>
+        <ul class="feature-list">
+            <li>Live-Verspätungsinformationen für jede Station</li>
+            <li>Visuelles Zugumlaufdiagramm</li>
+            <li>Farbcodierte Verspätungsanzeigen (grün für pünktlich, gelbgrün für minimale Verspätungen, rot für verspätet)</li>
+            <li>Live-Updates ohne Seitenaktualisierung</li>
+            <li>Light-Mode und Dark-Mode Unterstützung</li>
+        </ul>
+
+        <h2>Wie es funktioniert</h2>
+        <p>
+            Der Tracker verbindet sich mit Datenquellen zu Abfahrten und überwacht alle Züge,
+            die auf der S7-Linie verkehren. Die Position jedes Zuges wird automatisch aktualisiert
+            und zeigt Abfahrtszeiten an jeder Station entlang der Strecke.
+        </p>
+
+        <h2>Datenquelle</h2>
+        <p>
+            Fahrplan- und Echtzeitdaten stammen von
+            <a href="https://transitous.org/" target="_blank" rel="noopener">transitous.org</a>,
+            einem freien, gemeinschaftlich betriebenen Routing-Dienst. Eine Übersicht der
+            zugrunde liegenden Datenquellen und Lizenzen findet sich unter
+            <a href="https://transitous.org/sources/" target="_blank" rel="noopener">transitous.org/sources</a>.
+        </p>
+
+        <h2>Quellcode</h2>
+        <p>
+            Der Quellcode dieser Seite ist unter der MIT-Lizenz veröffentlicht:
+            <a href="https://github.com/bokowski/s7-info" target="_blank" rel="noopener">github.com/bokowski/s7-info</a>.
+        </p>
+
+        <h2>Die Anzeige verstehen</h2>
+        <p>
+            Züge werden in zwei Spalten nach Fahrtrichtung angezeigt: Züge in Richtung München Hbf
+            auf der linken Seite, Züge in Richtung Wolfratshausen auf der rechten Seite. Die aktuelle
+            Station jedes Zuges wird mit farbigem Hintergrund hervorgehoben, während zukünftige
+            Stationen Zeitinformationen in farbigem Text anzeigen. Die Zeiten sind immer Abfahrtszeiten.
+        </p>
+
+        <h2>Datenschutz</h2>
+        <p>
+            Beim Aufruf dieser Website verarbeitet der Webserver technisch notwendige Daten:
+            IP-Adresse, Zeitpunkt, aufgerufene Seite und Browserkennung. Die IP-Adresse wird
+            vor dem Speichern im Server-Protokoll gekürzt (z.&nbsp;B. 192.0.2.0) und ist damit
+            nicht mehr einer Person zuzuordnen. Die Protokolle werden fortlaufend automatisch
+            überschrieben, in der Regel nach wenigen Wochen. Nur Fehlerprotokolle können in
+            Ausnahmefällen eine vollständige IP-Adresse enthalten; sie werden ebenso überschrieben.
+            Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO (berechtigtes Interesse
+            am sicheren Betrieb der Website).
+        </p>
+        <p>
+            Es werden keine Cookies gesetzt und keine Tracking- oder Analysedienste verwendet.
+            Alle Inhalte einschließlich der Schriftarten werden von diesem Server ausgeliefert;
+            Ihr Browser stellt keine Verbindungen zu Dritten her. Die Fahrplandaten ruft der
+            Server selbst bei transitous.org ab, dabei werden keine Daten über Besucher übermittelt.
+        </p>
+        <p>
+            Verantwortlich ist der im Impressum genannte Betreiber. Sie haben das Recht auf
+            Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung, auf Widerspruch
+            sowie auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde.
+        </p>
+
+        <h2>Haftungsausschluss</h2>
+        <p>
+            Die Inhalte dieser Seite wurden mit größter Sorgfalt erstellt. Für die Richtigkeit,
+            Vollständigkeit und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden.
+        </p>
+
+        <div class="impressum">
+            <!-- The operator's legal notice is not part of the source code: nginx
+                 inserts public/impressum.html (server-only, see
+                 impressum.example.html) via SSI. Without it, this stub is shown. -->
+            <!--# block name="impressum_missing" -->
+            <h2>Impressum</h2>
+            <p>Das Impressum dieser Installation ist noch nicht eingerichtet.</p>
+            <!--# endblock -->
+            <!--# include file="impressum.html" stub="impressum_missing" -->
+        </div>
+
+        <a href="/" class="back-link">← Zurück zur Übersicht</a>
+    </div>
+</body>
+</html>

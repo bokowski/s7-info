@@ -1,0 +1,18 @@
+# Development: app with auto-reload, source mounted.
+# Start with `make dev`, then open http://127.0.0.1:3000
+services:
+  s7-app-dev:
+    build: .
+    container_name: s7-train-app-dev
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: node --watch-path=server.js --watch-path=lib server.js

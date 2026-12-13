@@ -1,0 +1,9 @@
+# The Dockerfile copies only package*.json, server.js, lib/ and public/;
+# this keeps the build context small and free of local/secret files.
+*
+!package.json
+!package-lock.json
+!server.js
+!lib/
+!public/
+public/impressum.html

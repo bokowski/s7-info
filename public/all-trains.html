@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.3, minimum-scale=0.1, maximum-scale=5.0, user-scalable=yes">
+    <title>All S7 Trains - Train Tracker</title>
+    <link rel="stylesheet" href="fonts/inter.css">
+    <link rel="stylesheet" href="app/styles.css">
+    <link rel="stylesheet" href="all-trains.css">
+</head>
+<body>
+    <div class="all-trains-container">
+        <!-- Shown when live data is unavailable or out of date -->
+        <div class="data-banner" id="dataBanner" role="alert" hidden></div>
+
+        <!-- Line Diagram - Dashboard view with no chrome -->
+        <div class="line-diagram-container">
+            <div id="lineDiagram">
+                <div class="loading-state">
+                    <div class="loading-spinner"></div>
+                    <p>Loading train data...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <span id="lastUpdated" aria-live="polite">Not updated yet</span>
+        </div>
+    </div>
+
+    <script src="app/dom-utils.js"></script>
+    <script src="all-trains.js"></script>
+</body>
+</html>
