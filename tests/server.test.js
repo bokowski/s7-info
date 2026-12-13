@@ -48,6 +48,15 @@ test('/api/trains returns trains and data-source status', async () => {
     });
 });
 
+test('/health reports request counts per endpoint', async () => {
+    await withServer(stubEngine(), async (base) => {
+        const body = await (await fetch(`${base}/health`)).json();
+        assert.equal(typeof body.requests.since, 'string');
+        assert.equal(typeof body.requests.last24h, 'object');
+        assert.equal(typeof body.requests.total, 'object');
+    });
+});
+
 test('an outage is reported as dataSource.ok=false, also on /health', async () => {
     const engine = stubEngine({
         getActiveTrains: () => [],

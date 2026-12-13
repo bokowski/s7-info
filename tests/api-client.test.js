@@ -90,6 +90,24 @@ test('identical requests within the cache window hit the API once', async () => 
     }
 });
 
+test('requests are counted per endpoint, cache hits excluded', async () => {
+    const trip = northboundTrip({ now: new Date() });
+    const fetchStub = stubFetch((url) => (url.includes('/trip?') ? tripResponse(trip) : { stopTimes: [] }));
+    try {
+        const client = await api.createApiClient();
+        const tripId = api.makeTripId(trip.id, trip.stops[0]);
+        await api.getTripDetails(client, tripId);
+        await api.getTripDetails(client, tripId); // cached
+        await api.getDepartures(client, BAIERBRUNN, {});
+        const stats = api.getRequestStats();
+        assert.deepEqual(stats.last24h, { trip: 1, stoptimes: 1 });
+        assert.deepEqual(stats.total, { trip: 1, stoptimes: 1 });
+        assert.deepEqual(api.getRequestStats(Date.now() + 25 * 3600 * 1000).last24h, {});
+    } finally {
+        fetchStub.restore();
+    }
+});
+
 test('expired cache entries are evicted (cache cannot grow without bound)', async (t) => {
     t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
     const fetchStub = stubFetch(() => ({ stopTimes: [] }));

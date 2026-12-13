@@ -205,10 +205,10 @@ test('data-source status: a blocked source is reported, recovery clears it', asy
         assert.equal(status.lastError, null);
         assert.equal(engine.getActiveTrains().length, 1);
 
-        // Still ok shortly after; not ok once there was no success for > 2 min
-        // (4 update intervals of 30 s)
-        assert.equal(engine.getDataSourceStatus(new Date(Date.now() + 100 * 1000)).ok, true);
-        assert.equal(engine.getDataSourceStatus(new Date(Date.now() + 130 * 1000)).ok, false);
+        // Departure boards are queried every 5 min, so a quiet spell is fine;
+        // no success for > 10 min (two discovery intervals) is not.
+        assert.equal(engine.getDataSourceStatus(new Date(Date.now() + 9 * 60 * 1000)).ok, true);
+        assert.equal(engine.getDataSourceStatus(new Date(Date.now() + 11 * 60 * 1000)).ok, false);
     } finally {
         console.error = originalError;
         fetchStub.restore();

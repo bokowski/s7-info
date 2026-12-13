@@ -16,6 +16,24 @@
         <!-- Line Diagram - Dashboard view with no chrome -->
         <div class="line-diagram-container">
             <div id="lineDiagram">
+                <!-- Same header as all-trains.js lineHeaderHTML(), so the about
+                     link is there before the first data arrives -->
+                <div class="line-header">
+                    <div class="line-directions">
+                        <div class="direction-legend">
+                            <div class="direction-arrow"></div>
+                            <span>Towards München Hbf</span>
+                        </div>
+                        <div class="line-title">
+                            S7
+                            <a href="about.html" class="info-icon" title="About this tracker">i</a>
+                        </div>
+                        <div class="direction-legend">
+                            <span>Towards Wolfratshausen</span>
+                            <div class="direction-arrow south"></div>
+                        </div>
+                    </div>
+                </div>
                 <div class="loading-state">
                     <div class="loading-spinner"></div>
                     <p>Loading train data...</p>

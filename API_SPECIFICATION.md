@@ -1,7 +1,8 @@
 # API
 
 All endpoints are `GET`, return JSON and are read-only. Responses carry
-`Cache-Control: no-cache`; the data changes every 30 seconds.
+`Cache-Control: no-cache`; positions are recomputed every 30 seconds, and a
+running train's times are refreshed from the data source every 3 minutes.
 
 | Endpoint | Description |
 |---|---|
@@ -91,12 +92,20 @@ Notes:
   "status": "healthy",
   "timestamp": "2026-12-12T13:35:00.000Z",
   "uptime": 1234.5,
-  "dataSource": { "ok": true, "lastSuccessAt": "…", "lastError": null }
+  "dataSource": { "ok": true, "lastSuccessAt": "…", "lastError": null },
+  "requests": {
+    "since": "2026-12-12T13:14:35.000Z",
+    "last24h": { "stoptimes": 300, "trip": 2190 },
+    "total": { "stoptimes": 300, "trip": 2190 }
+  }
 }
 ```
 
 Always 200 while the process runs (used by the Docker healthcheck). Use
-`dataSource.ok` to tell whether live data is flowing.
+`dataSource.ok` to tell whether live data is flowing (false after 10 minutes
+without a successful request, or after 3 failed requests in a row).
+`requests` counts the requests sent to transitous per endpoint (cache hits
+excluded), in the last 24 hours and since the process started.
 
 ## S7 line notes
 

@@ -181,6 +181,38 @@ class AllTrainsTracker {
         this.domUpdateManager.hideLoadingOverlay(this.elements.lineDiagram);
     }
 
+    /**
+     * Header with the line name and the info icon linking to the about page.
+     * Static markup; shown above the diagram and above every message, so the
+     * about page stays reachable when there is an error or no data.
+     */
+    lineHeaderHTML() {
+        return `
+            <div class="line-header">
+                <div class="line-directions">
+                    <div class="direction-legend">
+                        <div class="direction-arrow"></div>
+                        <span>Towards München Hbf</span>
+                    </div>
+                    <div class="line-title">
+                        S7
+                        <a href="about.html" class="info-icon" title="About this tracker">i</a>
+                    </div>
+                    <div class="direction-legend">
+                        <span>Towards Wolfratshausen</span>
+                        <div class="direction-arrow south"></div>
+                    </div>
+                </div>
+            </div>`;
+    }
+
+    /** Replace the diagram by a message box, keeping the line header. */
+    showStateBox(box) {
+        const header = document.createElement('template');
+        header.innerHTML = this.lineHeaderHTML();
+        this.elements.lineDiagram.replaceChildren(header.content, box);
+    }
+
     showErrorState(message) {
         const box = document.createElement('div');
         box.className = 'error-state';
@@ -191,7 +223,7 @@ class AllTrainsTracker {
         retry.textContent = 'Retry';
         retry.addEventListener('click', () => this.loadTrainData());
         box.append(text, retry);
-        this.elements.lineDiagram.replaceChildren(box);
+        this.showStateBox(box);
     }
 
     showMessage(message) {
@@ -200,7 +232,7 @@ class AllTrainsTracker {
         const text = document.createElement('p');
         text.textContent = message;
         box.appendChild(text);
-        this.elements.lineDiagram.replaceChildren(box);
+        this.showStateBox(box);
     }
 
     async loadTrainData() {
@@ -370,22 +402,7 @@ class AllTrainsTracker {
         this.domUpdateManager.preserveScrollPosition(() => {
             const diagramHTML = `
                 <div class="line-diagram">
-                    <div class="line-header">
-                        <div class="line-directions">
-                            <div class="direction-legend">
-                                <div class="direction-arrow"></div>
-                                <span>Towards München Hbf</span>
-                            </div>
-                            <div class="line-title">
-                                S7
-                                <a href="about.html" class="info-icon" title="About this tracker">i</a>
-                            </div>
-                            <div class="direction-legend">
-                                <span>Towards Wolfratshausen</span>
-                                <div class="direction-arrow south"></div>
-                            </div>
-                        </div>
-                    </div>
+                    ${this.lineHeaderHTML()}
                     <div class="trains-container">
                         <div class="trains-column northbound" id="northboundTrains">
                             ${northboundTrains.map(train => this.createTrainColumn(train, stationOrder)).join('')}

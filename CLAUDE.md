@@ -27,12 +27,15 @@ There is no database and no cache server; all state lives in the engine's memory
   builds synthetic trip ids (`S7-HHMM|...#1T#HHMM#...#M#<motisTripId>#`); records data-source
   health (`getSourceStatus`); 15 s request cache. User-Agent contact and source link come from
   `S7_CONTACT` / `S7_SOURCE_URL` (required by the transitous usage policy, else HTTP 403).
-- **`lib/enhanced-tcm-engine.js`**: self-scheduling 30 s update loop (never overlaps). Each
-  cycle queries one station's departures (round-robin) to discover trips, then refreshes each
-  trip via `lib/trip-tracker.js`. `getActiveTrains()` is what the board shows;
-  `getDataSourceStatus()` reports whether data is flowing.
+- **`lib/enhanced-tcm-engine.js`**: self-scheduling 30 s update loop (never overlaps). Every
+  5 min it queries one station's departures (round-robin) to discover trips; each cycle it
+  refreshes only the trips that are due (`nextRefreshAt`) and recomputes all positions
+  locally. `getActiveTrains()` is what the board shows; `getDataSourceStatus()` reports
+  whether data is flowing.
 - **`lib/trip-tracker.js`**: per-trip route, position (`positionStatus`), completion
-  (`completedAt`).
+  (`completedAt`), refresh schedule (`refreshPolicy`: running 3 min, waiting 30 min).
+- **`scripts/simulate-requests.js`**: runs the engine over a simulated day (no network) and
+  counts requests per endpoint; `tests/request-volume.test.js` keeps the total under 3000/day.
 - **`server.js`**: Express; read-only JSON API and `/health`. Takes an injectable `engine`
   (used by tests).
 - **`lib/security-headers.js`**: the CSP, shared with `nginx.conf` (a test keeps them equal).
@@ -69,7 +72,8 @@ See README.md, DEPLOYMENT.md and API_SPECIFICATION.md for details.
 ## Key Implementation Notes
 
 - **Be frugal with the data source**: transitous.org is a volunteer-run service. Don't add
-  request volume (more stations per cycle, shorter intervals) without need.
+  request volume (more stations per cycle, shorter intervals) without need; check with
+  `node scripts/simulate-requests.js` (about 2,500 requests/day now).
 - **No personal data in the repository**: operator contact details belong in `.env` and
   `public/impressum.html`, both gitignored.
 - **Privacy notice**: if logging or third-party resources change, update the Datenschutz

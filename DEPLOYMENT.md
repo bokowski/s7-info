@@ -45,9 +45,9 @@ contact details and never belong in the repository. nginx inserts
 Check that everything works:
 
 ```bash
-curl -s http://localhost/health          # status, and dataSource.ok
+curl -s http://localhost/health          # status, dataSource.ok, requests sent per endpoint
 curl -s http://localhost/api/trains | head -c 300
-docker logs s7-train-app --tail 20       # one "Update: ..." line per 30 s
+docker logs s7-train-app --tail 20       # one "Update: ..." line per cycle that made requests
 ```
 
 If `dataSource.ok` is `false` with `lastError: "HTTP 403"`, transitous is

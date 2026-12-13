@@ -5,6 +5,7 @@ const http = require('http');
 
 const { EnhancedTCMEngine } = require('./lib/enhanced-tcm-engine');
 const { CONTENT_SECURITY_POLICY } = require('./lib/security-headers');
+const { getRequestStats } = require('./lib/api-client');
 
 /**
  * HTTP server for the S7 board.
@@ -60,7 +61,9 @@ class S7Server {
         status: 'healthy',
         timestamp: new Date().toISOString(),
         uptime: process.uptime(),
-        dataSource: this.engine.getDataSourceStatus()
+        dataSource: this.engine.getDataSourceStatus(),
+        // Requests sent to transitous per endpoint (usage-policy check)
+        requests: getRequestStats()
       });
     });
 

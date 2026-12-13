@@ -12,8 +12,8 @@ with Deutsche Bahn, MVV or any transport operator.
 
 ```
 transitous.org (MOTIS API)
-        │  one departure board per 30 s (round-robin over the 16 stations)
-        │  + the full route of each train on the line
+        │  one departure board per 5 min (round-robin over the 16 stations)
+        │  + each train's full route: every 3 min while it runs
         ▼
 lib/api-client.js ─► lib/enhanced-tcm-engine.js ─► server.js  /api/trains ─► public/all-trains.js
   (adapter)            (in-memory trip state)        (Express)                  (board, polls every 30 s)
@@ -73,9 +73,18 @@ Please read the [transitous usage policy](https://transitous.org/api/) before
 running your own instance: open-source and non-commercial use only, a
 User-Agent with contact information and a link to the source code, frugal
 request rates, and a visible attribution link to
-<https://transitous.org/sources/> (see `public/about.html`). The engine queries
-one station per 30-second cycle plus each active trip's route, and caches
-identical requests for 15 s.
+<https://transitous.org/sources/> (see `public/about.html`).
+
+The engine rations its requests: one departure board (`/stoptimes`) every
+5 minutes, and per train one `/trip` request when it is first seen, every
+30 minutes and once shortly before departure while it waits, and every
+3 minutes while it runs. In addition, a train whose time on a fetched departure
+board differs from the tracked one is refreshed at once (no extra request when
+nothing changed). Positions are recomputed locally every 30 s from the last
+known times. For a full day of S7 service (122 trips) that is about
+2,500 requests (300 `/stoptimes`, 2,200 `/trip`), at most about 2 per minute.
+`node scripts/simulate-requests.js` reproduces these numbers (no network), and
+`/health` reports the requests actually sent in the last 24 hours.
 
 ## Deployment
 
@@ -97,6 +106,7 @@ lib/trip-tracker.js           per-trip route and position
 lib/confidence-scorer.js      confidence values shown per train
 lib/station-data.js           the 16 S7 stations
 lib/security-headers.js       Content-Security-Policy (shared with nginx.conf)
+scripts/simulate-requests.js  requests per day for a simulated timetable (no network)
 lib/circulation-*.js, lib/train-association.js   experimental, see below
 public/                       board, about page, styles, self-hosted font
 monitor/check-trains.sh       ntfy alerting
